@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Data Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <h1>Sales Data Analyzer</h1>
+      <p>Upload a CSV file to generate KPIs, charts, filters, and insights.</p>
+
+      <form class="upload-form" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="csv_file" accept=".csv" required />
+        <button type="submit">Analyze</button>
+      </form>
+
+      {% if error %}
+      <section class="error">{{ error }}</section>
+      {% endif %}
+
+      {% if analysis %}
+      <section class="kpis">
+        <article class="kpi-card">
+          <h3>Revenue</h3>
+          <p id="kpi-revenue">{{ analysis.kpis.revenue }}</p>
+        </article>
+        <article class="kpi-card">
+          <h3>Orders</h3>
+          <p id="kpi-orders">{{ analysis.kpis.orders }}</p>
+        </article>
+        <article class="kpi-card">
+          <h3>Customers</h3>
+          <p id="kpi-customers">{{ analysis.kpis.customers }}</p>
+        </article>
+      </section>
+
+      <section class="filters">
+        <label>
+          Month
+          <select id="month-filter">
+            <option value="all">All Months</option>
+            {% for month in analysis.filters.months %}
+            <option value="{{ month }}">{{ month }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>
+          Category
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+            {% for category in analysis.filters.categories %}
+            <option value="{{ category }}">{{ category }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </section>
+
+      <section class="charts">
+        <canvas id="monthlyChart"></canvas>
+        <canvas id="categoryChart"></canvas>
+      </section>
+
+      <section class="insights">
+        <h2>Automated Insights</h2>
+        <ul id="insights-list">
+          {% for insight in analysis.insights %}
+          <li>{{ insight }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      <script>
+        window.analysisData = {{ analysis | tojson }};
+      </script>
+      <script src="{{ url_for('static', filename='app.js') }}"></script>
+      {% endif %}
+    </main>
+  </body>
+</html>

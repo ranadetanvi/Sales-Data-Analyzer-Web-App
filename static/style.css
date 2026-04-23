@@ -1,0 +1,98 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #1f2937;
+}
+
+body {
+  margin: 0;
+  background: #f3f4f6;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.upload-form {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+button {
+  border: 0;
+  padding: 0.6rem 1rem;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.error {
+  background: #fee2e2;
+  color: #7f1d1d;
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.kpi-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+.kpi-card p {
+  margin: 0.4rem 0 0;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.filters {
+  margin: 1.2rem 0;
+  display: flex;
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+select {
+  min-width: 180px;
+  padding: 0.4rem;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+canvas {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.insights {
+  margin-top: 1.4rem;
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+}
